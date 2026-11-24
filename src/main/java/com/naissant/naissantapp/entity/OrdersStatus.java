@@ -13,11 +13,11 @@ import java.util.Date;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "com_order_status")
+@Table(name = "com_orders_status")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Getter
 @Setter
-public class OrderStatus implements Auditable {
+public class OrdersStatus implements Auditable {
     
     
     @Id
@@ -43,6 +43,4 @@ public class OrderStatus implements Auditable {
     @Column(name = "date_update")
     @JsonProperty("date_update")
     private Date dateUpdate;
-
-    
 }

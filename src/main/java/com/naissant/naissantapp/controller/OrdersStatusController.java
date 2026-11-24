@@ -5,8 +5,8 @@
 
 package com.naissant.naissantapp.controller;
 
-import com.naissant.naissantapp.entity.OrderStatus;
-import com.naissant.naissantapp.service.OrderStatusService;
+import com.naissant.naissantapp.entity.OrdersStatus;
+import com.naissant.naissantapp.service.OrdersStatusService;
 import com.naissant.naissantapp.domain.ResponseDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,15 +22,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping({"/orderstatus"})
+@RequestMapping({"/ordersstatus"})
 @CrossOrigin(origins = "http://localhost:4200", maxAge = 3600)
 
-public class OrderStatusController {
+public class OrdersStatusController {
 
     @Autowired
-    OrderStatusService service;
+    OrdersStatusService service;
 
-    private final Logger LOG = LoggerFactory.getLogger(OrderStatusController.class);
+    private final Logger LOG = LoggerFactory.getLogger(OrdersStatusController.class);
 
     @GetMapping
     public ResponseEntity listar() {
@@ -44,7 +44,7 @@ public class OrderStatusController {
     }
     
     @PostMapping
-    public ResponseEntity agregar(@RequestBody OrderStatus o) {
+    public ResponseEntity agregar(@RequestBody OrdersStatus o) {
         try {
             return ResponseEntity.ok(new ResponseDto(service.add(o), true));
         } catch (Exception e) {
@@ -66,7 +66,7 @@ public class OrderStatusController {
     }
         
     @PutMapping(path = {"/{id}"})
-    public ResponseEntity editar(@RequestBody OrderStatus o, @PathVariable("id") int id) {
+    public ResponseEntity editar(@RequestBody OrdersStatus o, @PathVariable("id") int id) {
         try {
             o.setId(id);
             return ResponseEntity.ok(new ResponseDto(service.edit(o), true));

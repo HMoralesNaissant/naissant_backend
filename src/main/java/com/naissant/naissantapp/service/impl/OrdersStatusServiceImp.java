@@ -6,45 +6,45 @@
 package com.naissant.naissantapp.service.impl;
 
 import com.naissant.naissantapp.service.Audit;
-import com.naissant.naissantapp.entity.OrderStatus;
-import com.naissant.naissantapp.service.OrderStatusService;
-import com.naissant.naissantapp.repository.OrderStatusRepository;
+import com.naissant.naissantapp.entity.OrdersStatus;
+import com.naissant.naissantapp.service.OrdersStatusService;
+import com.naissant.naissantapp.repository.OrdersStatusRepository;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class OrderStatusServiceImp implements OrderStatusService{
+public class OrdersStatusServiceImp implements OrdersStatusService {
     @Autowired
-    private OrderStatusRepository repository;
+    private OrdersStatusRepository repository;
     
     @Override
-    public List<OrderStatus> listar() {
+    public List<OrdersStatus> listar() {
         return repository.findAll();
     }
 
     @Override
-    public OrderStatus listarId(int id) {
+    public OrdersStatus listarId(int id) {
         return repository.findById(id).get();
     }
 
     @Override
-    public OrderStatus add(OrderStatus o) {
+    public OrdersStatus add(OrdersStatus o) {
         return repository.save(Audit.created(o));
     }
 
     @Override
-    public OrderStatus edit(OrderStatus o) {
+    public OrdersStatus edit(OrdersStatus o) {
         return repository.save(Audit.updated(o));
     }
     
     @Override
-    public List<OrderStatus> listarByIdCompany(int id_company) {
+    public List<OrdersStatus> listarByIdCompany(int id_company) {
         return repository.findByCompanyId_Id(id_company);
     }
 
     @Override
-    public OrderStatus delete(int id) {
+    public OrdersStatus delete(int id) {
         throw new UnsupportedOperationException("Not supported yet."); 
         //To change body of generated methods, choose Tools | Templates.
     }

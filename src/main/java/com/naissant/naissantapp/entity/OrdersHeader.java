@@ -36,7 +36,7 @@ public class OrdersHeader implements Auditable {
     private Customers customerId;
     @JoinColumn(name = "id_order_status", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private OrderStatus orderStatusId;
+    private OrdersStatus orderStatusId;
     @JoinColumn(name = "id_payment_form", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private PaymentForms paymentFormId;
