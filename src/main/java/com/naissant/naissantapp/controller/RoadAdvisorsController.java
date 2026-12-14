@@ -11,6 +11,7 @@ import com.naissant.naissantapp.domain.ResponseDto;
 import java.util.Date;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -100,8 +101,8 @@ public class RoadAdvisorsController {
         }
     }
     
-    /*@GetMapping(path = {"/findByDateVisit/{dateVisit}"})
-    public ResponseEntity listarByDateVisit(@PathVariable("dateVisit") Date dateVisit) {
+    @GetMapping(path = {"/findByDateVisit/{dateVisit}"})
+    public ResponseEntity listarByDateVisit(@PathVariable("dateVisit") @DateTimeFormat(pattern = "yyyy-MM-dd") Date dateVisit) {
         try {
             return ResponseEntity.ok(new ResponseDto(service.listarByDateVisit(dateVisit), true));
         } catch (Exception e) {
@@ -109,5 +110,5 @@ public class RoadAdvisorsController {
             return ResponseEntity.internalServerError()
                     .body(new ResponseDto("No se pudo completar", false));
         }
-    }*/
+    }
 }

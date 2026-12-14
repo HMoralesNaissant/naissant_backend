@@ -28,5 +28,6 @@ public interface RoadAdvisorsRepository extends JpaRepository<RoadAdvisors, Inte
     List<RoadAdvisors>findByAdvisorId_Id(int id_advisor);
     @EntityGraph(attributePaths = {"customerId", "advisorId", "advisorId.employeeId", "advisorId.employeeId.personId"})
     List<RoadAdvisors>findByCustomerId_Id(int id_customer);
-    //List<RoadAdvisors>findByDateVisit(Date dateVisit);
+    @EntityGraph(attributePaths = {"customerId", "advisorId", "advisorId.employeeId", "advisorId.employeeId.personId"})
+    List<RoadAdvisors>findByDateVisit(Date dateVisit);
 }

@@ -49,10 +49,10 @@ public class RoadAdvisorsServiceImp implements RoadAdvisorsService{
         return repository.findByCustomerId_Id(id_customer);
     }
     
-    /*@Override
+    @Override
     public List<RoadAdvisors> listarByDateVisit(Date dateVisit) {
         return repository.findByDateVisit(dateVisit);
-    }*/
+    }
 
     @Override
     public RoadAdvisors delete(int id) {

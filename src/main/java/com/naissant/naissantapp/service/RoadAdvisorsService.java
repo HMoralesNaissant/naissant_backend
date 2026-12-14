@@ -19,5 +19,5 @@ public interface RoadAdvisorsService {
     
     List<RoadAdvisors>listarByIdAdvisor(int id_advisor);
     List<RoadAdvisors>listarByIdCustomer(int id_customer);
-    //List<RoadAdvisors>listarByDateVisit(Date dateVisit);
+    List<RoadAdvisors>listarByDateVisit(Date dateVisit);
 }
